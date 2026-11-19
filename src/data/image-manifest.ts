@@ -2,9 +2,12 @@ export const heroImage = "/Slike/Galerija/Naslovna.jpeg";
 
 export const generalGalleryImages = [
   "/Slike/Galerija/OG__0003.jpg",
+  "/Slike/Galerija/Naslovna.jpeg",
   "/Slike/Galerija/OG__0005.jpg",
+  "/Slike/Galerija/WhatsApp Image 2026-11-08 at 19.45.13 (1).jpeg",
   "/Slike/Galerija/OG__0006.jpg",
   "/Slike/Galerija/OG__0010.jpg",
+  "/Slike/Galerija/OG__0504.jpg",
   "/Slike/Galerija/OG__0023.jpg",
   "/Slike/Galerija/OG__0044.jpg",
   "/Slike/Galerija/OG__0047.jpg",
@@ -13,14 +16,11 @@ export const generalGalleryImages = [
   "/Slike/Galerija/OG__0493.jpg",
   "/Slike/Galerija/OG__0494.jpg",
   "/Slike/Galerija/OG__0499.jpg",
-  "/Slike/Galerija/OG__0504.jpg",
   "/Slike/Galerija/OG__0506.jpg",
   "/Slike/Galerija/OG__0512.jpg",
   "/Slike/Galerija/OG__0519.jpg",
   "/Slike/Galerija/OG__0521.jpg",
-  "/Slike/Galerija/WhatsApp Image 2026-11-08 at 19.45.13 (1).jpeg",
   "/Slike/Galerija/WhatsApp Image 2026-11-08 at 19.45.13.jpeg",
-  "/Slike/Galerija/Naslovna.jpeg",
 ] as const;
 
 export const accommodationImages = {

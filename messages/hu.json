@@ -1,7 +1,11 @@
 {
   "metadata": {
     "title": "Vila Boska Palić",
-    "description": "Különleges szállás Palićon, 250 méterre a Palić-tótól, a Vikend Naselje 280. szám alatt."
+    "description": "Különleges szállás Palićon, 250 méterre a Palić-tótól, a Vikend Naselje 280. szám alatt.",
+    "accommodationTitle": "Szállás Palićon | Vila Boska",
+    "accommodationDescription": "Tekintse meg a Vila Boska palicsi szálláskínálatát.",
+    "galleryTitle": "Galéria | Vila Boska Palić",
+    "galleryDescription": "Tekintse meg a Vila Boska palicsi fényképeit."
   },
   "nav": {
     "about": "Rólunk",

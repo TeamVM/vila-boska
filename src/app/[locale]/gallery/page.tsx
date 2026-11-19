@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { generalGalleryImages } from "@/data/image-manifest";
+import { getLocalizedMetadata } from "@/i18n/seo-metadata";
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return getLocalizedMetadata(params, "gallery");
+}
 
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

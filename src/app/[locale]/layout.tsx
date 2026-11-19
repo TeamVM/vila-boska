@@ -2,22 +2,17 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { DocumentLanguage } from "@/components/layout/DocumentLanguage";
+import { isLocale } from "@/i18n/locale-paths";
+import { SITE_ORIGIN } from "@/data/site";
+import "../globals.css";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "metadata" });
-  const title = t("title");
-  const description = t("description");
-
-  return {
-    title,
-    description,
-    openGraph: { title, description, type: "website" },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
+  title: "Vila Boska Palić",
+  openGraph: { title: "Vila Boska Palić", type: "website" },
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -32,17 +27,18 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
-    notFound();
-  }
+  if (!isLocale(locale)) notFound();
 
   setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider locale={locale} messages={messages}>
-      <DocumentLanguage locale={locale} />
-      {children}
-    </NextIntlClientProvider>
+    <html lang={locale}>
+      <body>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

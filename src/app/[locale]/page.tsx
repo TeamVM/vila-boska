@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/layout/Header";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -6,6 +7,11 @@ import { FeaturedAccommodationSection } from "@/components/sections/FeaturedAcco
 import { GalleryPreviewSection } from "@/components/sections/GalleryPreviewSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
+import { getLocalizedMetadata } from "@/i18n/seo-metadata";
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return getLocalizedMetadata(params, "home");
+}
 
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

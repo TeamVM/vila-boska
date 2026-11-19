@@ -6,45 +6,34 @@ import { useState } from "react";
 import type { MouseEvent } from "react";
 import { Camera, Globe, Menu, Phone, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-
-const localeRoutes = {
-  sr: { home: "/sr", accommodation: "/sr/smestaj", gallery: "/sr/galerija" },
-  en: { home: "/en", accommodation: "/en/accommodation", gallery: "/en/gallery" },
-  hu: { home: "/hu", accommodation: "/hu/szallas", gallery: "/hu/galeria" },
-  ru: { home: "/ru", accommodation: "/ru/accommodation", gallery: "/ru/gallery" },
-} as const;
+import { isLocale, localePaths, type Locale, type LocalizedPage } from "@/i18n/locale-paths";
 
 const normalizeLocale = (pathname: string) => {
   const match = pathname.match(/^\/(sr|en|hu|ru)(?:\/|$)/);
-  const locale = match?.[1] ?? "sr";
+  const candidate = match?.[1] ?? "sr";
+  const locale = isLocale(candidate) ? candidate : "sr";
   const withoutLocale = pathname.replace(new RegExp(`^/${locale}`), "") || "/";
   return { locale, withoutLocale } as const;
 };
 
-const localizedTarget = (currentLocale: string, targetLocale: string, pathname: string) => {
+const localizedTarget = (targetLocale: Locale, pathname: string) => {
   const { withoutLocale } = normalizeLocale(pathname);
-  const currentBase = localeRoutes[currentLocale as keyof typeof localeRoutes];
-  const nextBase = localeRoutes[targetLocale as keyof typeof localeRoutes];
 
   if (withoutLocale === "/" || withoutLocale === "") {
-    return nextBase.home;
+    return localePaths[targetLocale].home;
   }
 
-  const routeMap: Record<string, string> = {
-    "/smestaj": nextBase.accommodation,
-    "/accommodation": nextBase.accommodation,
-    "/szallas": nextBase.accommodation,
-    "/galerija": nextBase.gallery,
-    "/gallery": nextBase.gallery,
-    "/galeria": nextBase.gallery,
+  const routeMap: Record<string, LocalizedPage> = {
+    "/smestaj": "accommodation",
+    "/accommodation": "accommodation",
+    "/szallas": "accommodation",
+    "/galerija": "gallery",
+    "/gallery": "gallery",
+    "/galeria": "gallery",
   };
 
-  const fallback = routeMap[withoutLocale] ?? nextBase.home;
-  if (fallback === currentBase.home && targetLocale !== currentLocale) {
-    return nextBase.home;
-  }
-
-  return fallback;
+  const page = routeMap[withoutLocale];
+  return page ? localePaths[targetLocale][page] : localePaths[targetLocale].home;
 };
 
 export function Header({ locale }: { locale: string }) {
@@ -52,9 +41,10 @@ export function Header({ locale }: { locale: string }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const homeHref = localeRoutes[locale as keyof typeof localeRoutes]?.home ?? "/sr";
-  const offerHref = localeRoutes[locale as keyof typeof localeRoutes]?.accommodation ?? "/sr/smestaj";
-  const galleryHref = localeRoutes[locale as keyof typeof localeRoutes]?.gallery ?? "/sr/galerija";
+  const activeLocale = isLocale(locale) ? locale : "sr";
+  const homeHref = localePaths[activeLocale].home;
+  const offerHref = localePaths[activeLocale].accommodation;
+  const galleryHref = localePaths[activeLocale].gallery;
   const switchLanguage = (event: MouseEvent<HTMLAnchorElement>, target: string) => {
     event.preventDefault();
     router.push(`${target}${window.location.search}`, { scroll: false });
@@ -96,9 +86,9 @@ export function Header({ locale }: { locale: string }) {
             {(["sr", "en", "hu", "ru"] as const).map((item) => (
               <Link
                 key={item}
-                href={localizedTarget(locale, item, pathname)}
-                onClick={(event) => switchLanguage(event, localizedTarget(locale, item, pathname))}
-                className={`transition ${locale === item ? "text-[#d4c2a5]" : "opacity-80 hover:text-[#d4c2a5]"}`}
+                href={localizedTarget(item, pathname)}
+                onClick={(event) => switchLanguage(event, localizedTarget(item, pathname))}
+                className={`transition ${activeLocale === item ? "text-[#d4c2a5]" : "opacity-80 hover:text-[#d4c2a5]"}`}
               >
                 {item.toUpperCase()}
               </Link>
@@ -118,12 +108,12 @@ export function Header({ locale }: { locale: string }) {
               {(["sr", "en", "hu", "ru"] as const).map((item) => (
                 <Link
                   key={item}
-                  href={localizedTarget(locale, item, pathname)}
+                  href={localizedTarget(item, pathname)}
                   onClick={(event) => {
                     setMobileOpen(false);
-                    switchLanguage(event, localizedTarget(locale, item, pathname));
+                    switchLanguage(event, localizedTarget(item, pathname));
                   }}
-                  className={`${locale === item ? "text-[#d4c2a5]" : "opacity-80"}`}
+                  className={`${activeLocale === item ? "text-[#d4c2a5]" : "opacity-80"}`}
                 >
                   {item.toUpperCase()}
                 </Link>

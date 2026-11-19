@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/layout/Header";
 import { AccommodationGrid } from "@/components/accommodation/AccommodationGrid";
 import { Footer } from "@/components/layout/Footer";
 import { accommodations } from "@/data/accommodations";
+import { getLocalizedMetadata } from "@/i18n/seo-metadata";
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return getLocalizedMetadata(params, "accommodation");
+}
 
 export default async function SzallasPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
