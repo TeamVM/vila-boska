@@ -14,14 +14,13 @@ export const promotionTranslations: Record<PromotionLanguage, {
   celebrationCaption: string;
   mute: string;
   unmute: string;
-  activateSound: string;
   dialogLabel: string;
   primaryImageAlt: string;
   secondaryImageAlt: string;
 }> = {
   sr: {
     close: "Zatvorite promovisanu poruku",
-    heading: "Vaš praznični odmor počinje na Paliću.",
+    heading: "Vaš novogodišnji odmor počinje na Paliću.",
     description: "Uživajte u prazničnom ambijentu, udobnom smeštaju i nezaboravnom dočeku Nove godine.",
     minimumStay: "Minimalni boravak: 2 noći",
     festiveAmbience: "Praznični ambijent za proslavu",
@@ -30,10 +29,9 @@ export const promotionTranslations: Record<PromotionLanguage, {
     primarySubtitle: "Pogledajte smeštaj i dostupne termine",
     secondary: "KONTAKTIRAJTE NAS",
     secondarySubtitle: "Rado ćemo vam pomoći oko rezervacije.",
-    celebrationCaption: "Prostor za proslavu",
+    celebrationCaption: "Kutak za proslavu :)",
     mute: "Isključite muziku",
     unmute: "Uključite muziku",
-    activateSound: "Aktivirajte zvuk",
     dialogLabel: "Nova godina - promocija Vila Boska",
     primaryImageAlt: "Vila Boska u zimskom prazničnom ambijentu",
     secondaryImageAlt: "Prostor za proslavu u Vila Boska",
@@ -52,7 +50,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     celebrationCaption: "Celebration space",
     mute: "Mute music",
     unmute: "Unmute music",
-    activateSound: "Activate sound",
     dialogLabel: "New Year promotion - Vila Boska",
     primaryImageAlt: "Vila Boska in a winter holiday atmosphere",
     secondaryImageAlt: "Celebration space at Vila Boska",
@@ -71,7 +68,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     celebrationCaption: "Ünneplő tér",
     mute: "Zene némítása",
     unmute: "Zene visszakapcsolása",
-    activateSound: "Hang aktiválása",
     dialogLabel: "Újévi ajánlat - Vila Boska",
     primaryImageAlt: "A Vila Boska téli ünnepi hangulatban",
     secondaryImageAlt: "Ünneplő tér a Vila Boskában",
@@ -90,7 +86,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     celebrationCaption: "Пространство для праздника",
     mute: "Выключить музыку",
     unmute: "Включить музыку",
-    activateSound: "Активировать звук",
     dialogLabel: "Новогодняя акция - Vila Boska",
     primaryImageAlt: "Vila Boska в зимней праздничной атмосфере",
     secondaryImageAlt: "Пространство для праздника в Vila Boska",

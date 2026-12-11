@@ -19,7 +19,6 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
   const [closing, setClosing] = useState(false);
   const [language, setLanguage] = useState<"sr" | "en" | "hu" | "ru">("sr");
   const [muted, setMuted] = useState(false);
-  const [soundFailed, setSoundFailed] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousOverflowRef = useRef("");
@@ -106,12 +105,11 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
     audio.volume = 0.22;
     audioRef.current = audio;
 
-    const onError = () => setSoundFailed(true);
-    audio.addEventListener("error", onError);
-    audio.play().then(() => setSoundFailed(false)).catch(() => setSoundFailed(true));
+    audio.play().catch(() => {
+      // Browser autoplay policy can reject playback. No second audio instance is created.
+    });
 
     return () => {
-      audio.removeEventListener("error", onError);
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -121,18 +119,6 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (audioRef.current) audioRef.current.muted = muted;
   }, [muted]);
-
-  const activateSound = () => {
-    if (!audioRef.current) {
-      const audio = new Audio(AUDIO_FILE);
-      audio.loop = true;
-      audio.preload = "auto";
-      audio.volume = 0.22;
-      audioRef.current = audio;
-    }
-    audioRef.current.muted = muted;
-    audioRef.current.play().then(() => setSoundFailed(false)).catch(() => setSoundFailed(true));
-  };
 
   const navigateAccommodation = () => {
     stopAudio();
@@ -221,21 +207,14 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
           <div className="relative flex flex-col px-5 py-7 sm:px-8 sm:py-9 md:px-9 md:py-10">
             <div className="mb-5 flex items-start justify-between gap-4">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d7b56d]">Vila Boska</p>
-              {soundFailed ? (
-                <button type="button" onClick={activateSound} className="flex min-h-10 items-center gap-2 rounded-full border border-[#d7b56d]/50 px-3 text-xs text-[#f8df9a] focus:outline-none focus:ring-2 focus:ring-[#f8df9a]">
-                  <Volume2 size={15} aria-hidden="true" />
-                  {copy.activateSound}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setMuted((value) => !value)}
-                  aria-label={muted ? copy.unmute : copy.mute}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b56d]/50 text-[#f8df9a] transition hover:bg-[#d7b56d]/15 focus:outline-none focus:ring-2 focus:ring-[#f8df9a]"
-                >
-                  {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setMuted((value) => !value)}
+                aria-label={muted ? copy.unmute : copy.mute}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b56d]/50 text-[#f8df9a] transition hover:bg-[#d7b56d]/15 focus:outline-none focus:ring-2 focus:ring-[#f8df9a]"
+              >
+                {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
+              </button>
             </div>
 
             <h2 className="max-w-xl font-serif text-[1.75rem] leading-[1.08] text-[#fffaf0] sm:text-4xl md:text-[2.65rem]">
@@ -256,17 +235,15 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
               ))}
             </ul>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+            <div className="mt-5 sm:mt-6">
+              <p className="mb-2 text-sm font-semibold text-[#f8df9a]">{copy.celebrationCaption}</p>
               <img
                 src={SECONDARY_IMAGE}
                 alt={copy.secondaryImageAlt}
                 loading="lazy"
                 decoding="async"
-                className="h-28 w-full rounded-2xl object-cover sm:h-32 md:h-28"
+                className="h-28 w-full rounded-2xl object-cover sm:h-32 md:h-32"
               />
-              <div className="flex flex-col justify-center rounded-2xl border border-[#d7b56d]/20 bg-[#10283a] px-4 py-3">
-                <p className="text-sm font-semibold text-[#f8df9a]">{copy.celebrationCaption}</p>
-              </div>
             </div>
 
             <div className="mt-5 grid gap-3 sm:mt-6">
