@@ -6,6 +6,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { isLocale } from "@/i18n/locale-paths";
 import { SITE_ORIGIN } from "@/data/site";
+import { NewYearPromotionPopup } from "@/campaign/new-year/NewYearPromotionPopup";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
+          <NewYearPromotionPopup locale={locale as "sr" | "en" | "hu" | "ru"} />
         </NextIntlClientProvider>
       </body>
     </html>
