@@ -98,21 +98,31 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!open) return;
-    const audio = new Audio(AUDIO_FILE);
-    audio.loop = true;
-    audio.preload = "auto";
-    audio.volume = 0.22;
-    audioRef.current = audio;
+    const audio = audioRef.current ?? new Audio(AUDIO_FILE);
+    if (!audioRef.current) {
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.volume = 0.22;
+      audioRef.current = audio;
+    }
 
-    audio.play().catch(() => {
-      // Browser autoplay policy can reject playback. No second audio instance is created.
+    let unlocked = false;
+    const unlockPlayback = () => {
+      if (unlocked || audioRef.current !== audio) return;
+      unlocked = true;
+      audio.play().catch(() => undefined);
+      window.removeEventListener("pointerdown", unlockPlayback);
+      window.removeEventListener("keydown", unlockPlayback);
+    };
+
+    if (audio.paused) audio.play().catch(() => {
+      window.addEventListener("pointerdown", unlockPlayback, { once: true });
+      window.addEventListener("keydown", unlockPlayback, { once: true });
     });
 
     return () => {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-      if (audioRef.current === audio) audioRef.current = null;
+      window.removeEventListener("pointerdown", unlockPlayback);
+      window.removeEventListener("keydown", unlockPlayback);
     };
   }, [open]);
 
