@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, Volume2, VolumeX, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { getLocalizedPath, type Locale } from "@/i18n/locale-paths";
 import { NEW_YEAR_PROMOTION_ENABLED } from "./config";
 import { detectPromotionLanguage, promotionTranslations } from "./translations";
@@ -18,7 +18,6 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [language, setLanguage] = useState<"sr" | "en" | "hu" | "ru">("sr");
-  const [muted, setMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousOverflowRef = useRef("");
@@ -113,12 +112,9 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
+      if (audioRef.current === audio) audioRef.current = null;
     };
   }, [open]);
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.muted = muted;
-  }, [muted]);
 
   const navigateAccommodation = () => {
     stopAudio();
@@ -207,14 +203,6 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
           <div className="relative flex flex-col px-5 py-7 sm:px-8 sm:py-9 md:px-9 md:py-10">
             <div className="mb-5 flex items-start justify-between gap-4">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d7b56d]">Vila Boska</p>
-              <button
-                type="button"
-                onClick={() => setMuted((value) => !value)}
-                aria-label={muted ? copy.unmute : copy.mute}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b56d]/50 text-[#f8df9a] transition hover:bg-[#d7b56d]/15 focus:outline-none focus:ring-2 focus:ring-[#f8df9a]"
-              >
-                {muted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
-              </button>
             </div>
 
             <h2 className="max-w-xl font-serif text-[1.75rem] leading-[1.08] text-[#fffaf0] sm:text-4xl md:text-[2.65rem]">
@@ -224,26 +212,28 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
               {copy.description}
             </p>
 
-            <ul className="mt-5 space-y-2.5 text-sm text-[#f5eddd] sm:mt-6" aria-label={copy.heading}>
-              {[copy.minimumStay, copy.festiveAmbience, copy.welcomeDrink].map((benefit) => (
-                <li key={benefit} className="flex items-center gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#d7b56d]/70 text-[#d7b56d]">
-                    <Check size={13} strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  {benefit}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-[1.12fr_0.88fr]">
+              <ul className="space-y-2.5 text-sm text-[#f5eddd]" aria-label={copy.heading}>
+                {[copy.minimumStay, copy.festiveAmbience, copy.welcomeDrink].map((benefit) => (
+                  <li key={benefit} className="flex items-center gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#d7b56d]/70 text-[#d7b56d]">
+                      <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
 
-            <div className="mt-5 sm:mt-6">
-              <p className="mb-2 text-sm font-semibold text-[#f8df9a]">{copy.celebrationCaption}</p>
-              <img
-                src={SECONDARY_IMAGE}
-                alt={copy.secondaryImageAlt}
-                loading="lazy"
-                decoding="async"
-                className="h-28 w-full rounded-2xl object-cover sm:h-32 md:h-32"
-              />
+              <div>
+                <p className="mb-2 text-sm font-semibold text-[#f8df9a]">{copy.celebrationCaption}</p>
+                <img
+                  src={SECONDARY_IMAGE}
+                  alt={copy.secondaryImageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-28 w-full rounded-2xl object-cover sm:h-32 md:h-36"
+                />
+              </div>
             </div>
 
             <div className="mt-5 grid gap-3 sm:mt-6">

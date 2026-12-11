@@ -12,8 +12,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
   secondary: string;
   secondarySubtitle: string;
   celebrationCaption: string;
-  mute: string;
-  unmute: string;
   dialogLabel: string;
   primaryImageAlt: string;
   secondaryImageAlt: string;
@@ -30,8 +28,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     secondary: "KONTAKTIRAJTE NAS",
     secondarySubtitle: "Rado ćemo vam pomoći oko rezervacije.",
     celebrationCaption: "Kutak za proslavu :)",
-    mute: "Isključite muziku",
-    unmute: "Uključite muziku",
     dialogLabel: "Nova godina - promocija Vila Boska",
     primaryImageAlt: "Vila Boska u zimskom prazničnom ambijentu",
     secondaryImageAlt: "Prostor za proslavu u Vila Boska",
@@ -48,8 +44,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     secondary: "CONTACT US",
     secondarySubtitle: "We will be happy to help with your reservation.",
     celebrationCaption: "Celebration space",
-    mute: "Mute music",
-    unmute: "Unmute music",
     dialogLabel: "New Year promotion - Vila Boska",
     primaryImageAlt: "Vila Boska in a winter holiday atmosphere",
     secondaryImageAlt: "Celebration space at Vila Boska",
@@ -66,8 +60,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     secondary: "LÉPJEN VELÜNK KAPCSOLATBA",
     secondarySubtitle: "Örömmel segítünk a foglalásban.",
     celebrationCaption: "Ünneplő tér",
-    mute: "Zene némítása",
-    unmute: "Zene visszakapcsolása",
     dialogLabel: "Újévi ajánlat - Vila Boska",
     primaryImageAlt: "A Vila Boska téli ünnepi hangulatban",
     secondaryImageAlt: "Ünneplő tér a Vila Boskában",
@@ -84,8 +76,6 @@ export const promotionTranslations: Record<PromotionLanguage, {
     secondary: "СВЯЖИТЕСЬ С НАМИ",
     secondarySubtitle: "Мы с радостью помогуем с бронированием.",
     celebrationCaption: "Пространство для праздника",
-    mute: "Выключить музыку",
-    unmute: "Включить музыку",
     dialogLabel: "Новогодняя акция - Vila Boska",
     primaryImageAlt: "Vila Boska в зимней праздничной атмосфере",
     secondaryImageAlt: "Пространство для праздника в Vila Boska",
