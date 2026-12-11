@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, X } from "lucide-react";
+import { Check, Volume2, VolumeX, X } from "lucide-react";
 import { getLocalizedPath, type Locale } from "@/i18n/locale-paths";
 import { NEW_YEAR_PROMOTION_ENABLED } from "./config";
 import { detectPromotionLanguage, promotionTranslations } from "./translations";
@@ -18,6 +18,7 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [language, setLanguage] = useState<"sr" | "en" | "hu" | "ru">("sr");
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousOverflowRef = useRef("");
@@ -29,6 +30,7 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
 
   const stopAudio = useCallback(() => {
     const audio = audioRef.current;
+    setMusicPlaying(false);
     if (!audio) return;
     audio.pause();
     audio.removeAttribute("src");
@@ -98,33 +100,29 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (!open) return;
-    const audio = audioRef.current ?? new Audio(AUDIO_FILE);
-    if (!audioRef.current) {
-      audio.loop = true;
-      audio.preload = "auto";
-      audio.volume = 0.22;
-      audioRef.current = audio;
+    setMusicPlaying(false);
+  }, [open]);
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
+      audio.currentTime = 0;
+      setMusicPlaying(false);
+      return;
     }
 
-    let unlocked = false;
-    const unlockPlayback = () => {
-      if (unlocked || audioRef.current !== audio) return;
-      unlocked = true;
-      audio.play().catch(() => undefined);
-      window.removeEventListener("pointerdown", unlockPlayback);
-      window.removeEventListener("keydown", unlockPlayback);
-    };
-
-    if (audio.paused) audio.play().catch(() => {
-      window.addEventListener("pointerdown", unlockPlayback, { once: true });
-      window.addEventListener("keydown", unlockPlayback, { once: true });
-    });
-
-    return () => {
-      window.removeEventListener("pointerdown", unlockPlayback);
-      window.removeEventListener("keydown", unlockPlayback);
-    };
-  }, [open]);
+    const nextAudio = audio ?? new Audio(AUDIO_FILE);
+    if (!audio) {
+      nextAudio.loop = true;
+      nextAudio.preload = "auto";
+      nextAudio.volume = 0.22;
+      audioRef.current = nextAudio;
+    }
+    nextAudio.play()
+      .then(() => setMusicPlaying(true))
+      .catch(() => setMusicPlaying(false));
+  };
 
   const navigateAccommodation = () => {
     stopAudio();
@@ -163,15 +161,26 @@ export function NewYearPromotionPopup({ locale }: { locale: Locale }) {
         aria-label={copy.dialogLabel}
         className="ny-popup relative max-h-[calc(100vh-1rem)] w-full max-w-[1180px] overflow-y-auto rounded-[24px] border border-[#d7b56d]/40 bg-[#081827] text-[#fffaf0] shadow-[0_30px_100px_rgba(0,0,0,0.65)] sm:max-h-[calc(100vh-2.5rem)] sm:rounded-[30px]"
       >
-        <button
-          ref={closeButtonRef}
-          type="button"
-          onClick={closePopup}
-          aria-label={copy.close}
-          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#f8df9a]/50 bg-[#081827]/85 text-[#f8df9a] backdrop-blur transition hover:bg-[#d7b56d] hover:text-[#081827] focus:outline-none focus:ring-2 focus:ring-[#f8df9a] sm:right-5 sm:top-5"
-        >
-          <X size={20} aria-hidden="true" />
-        </button>
+        <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-5 sm:top-5">
+          <button
+            type="button"
+            onClick={toggleAudio}
+            aria-label={musicPlaying ? "Stop music" : "Start music"}
+            aria-pressed={musicPlaying}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#f8df9a]/50 bg-[#081827]/85 text-[#f8df9a] backdrop-blur transition hover:bg-[#d7b56d] hover:text-[#081827] focus:outline-none focus:ring-2 focus:ring-[#f8df9a]"
+          >
+            {musicPlaying ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+          </button>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={closePopup}
+            aria-label={copy.close}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#f8df9a]/50 bg-[#081827]/85 text-[#f8df9a] backdrop-blur transition hover:bg-[#d7b56d] hover:text-[#081827] focus:outline-none focus:ring-2 focus:ring-[#f8df9a]"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
 
         <div className="ny-snow" aria-hidden="true">
           {[
